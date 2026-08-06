@@ -1,0 +1,24 @@
+{
+  "name": "pixel-paws-arcade",
+  "version": "1.0.0",
+  "description": "Desktop dog companion & arcade game with system integrations",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "desktop-pet",
+    "2d-game",
+    "transparent-window",
+    "arcade",
+    "canvas",
+    "phaser"
+  ],
+  "author": "PixelPaws Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.2.0"
+  }
+}

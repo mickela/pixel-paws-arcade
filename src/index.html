@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelPaws Arcade - Desktop Dog Companion</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <!-- Fullscreen Transparent Game Canvas -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Dynamic Pet Speech Bubble -->
+  <div id="speechBubble" class="interactive-element">Woof! I'm PixelPup 🐶</div>
+
+  <!-- Floating HUD Re-open Button (Visible when HUD Dock is closed) -->
+  <div id="dockReopenBtn" class="interactive-element" title="Show HUD Menu">🐶</div>
+
+  <!-- Minigame Active HUD Banner -->
+  <div id="minigameOverlay" class="interactive-element">
+    <div class="game-stat-box">
+      <span class="game-stat-lbl">GAME</span>
+      <span id="mgName" class="game-stat-val">LASER BLITZ</span>
+    </div>
+    <div class="game-stat-box">
+      <span class="game-stat-lbl">SCORE</span>
+      <span id="mgScore" class="game-stat-val">0</span>
+    </div>
+    <div class="game-stat-box">
+      <span class="game-stat-lbl">TIME</span>
+      <span id="mgTime" class="game-stat-val">30</span>
+    </div>
+    <button class="dock-btn" onclick="minigameEngine.endGame()">Exit</button>
+  </div>
+
+  <!-- Movable & Snapable Floating Glass HUD Dock -->
+  <div id="hudDock" class="interactive-element pos-bottom">
+    <!-- Drag Handle -->
+    <div id="dockDragHandle" class="dock-drag-handle" title="Drag to move HUD dock anywhere">⋮⋮</div>
+
+    <div class="pet-meters">
+      <div class="meter-row">
+        <span id="txtLevel" style="color: var(--accent-cyan);">Lvl 1</span>
+      </div>
+      <div class="meter-row">
+        <div class="meter-bar"><div id="fillHunger" class="meter-fill fill-hunger"></div></div>
+      </div>
+      <div class="meter-row">
+        <div class="meter-bar"><div id="fillHappiness" class="meter-fill fill-happiness"></div></div>
+      </div>
+      <div class="meter-row">
+        <div class="meter-bar"><div id="fillEnergy" class="meter-fill fill-energy"></div></div>
+      </div>
+    </div>
+
+    <div class="dock-divider"></div>
+
+    <button id="btnFeed" class="dock-btn">🦴 Feed Bone</button>
+    <button id="btnLaser" class="dock-btn">🚨 Laser</button>
+    <button id="btnMinigames" class="dock-btn">🎮 Games</button>
+
+    <div class="dock-divider"></div>
+
+    <button id="btnSkins" class="dock-btn">🎨 Breeds</button>
+    <button id="btnAchievements" class="dock-btn">🏆 Badges</button>
+    <button id="btnScores" class="dock-btn">📊 Scores</button>
+
+    <div class="dock-divider"></div>
+
+    <button id="btnAudio" class="dock-btn">🔊 Sound</button>
+
+    <div class="dock-divider"></div>
+
+    <!-- Position Snap Selector Button & Close Button -->
+    <button id="btnDockPos" class="dock-btn dock-icon-btn" title="Snap position (Bottom, Top, Left, Right)">📍 Pos</button>
+    <button id="btnDockClose" class="dock-btn dock-icon-btn" title="Close HUD dock">✖</button>
+  </div>
+
+  <!-- Minigames Modal -->
+  <div id="modalMinigames" class="modal-overlay">
+    <div class="modal-content interactive-element">
+      <div class="modal-header">
+        <h2 class="modal-title">🕹️ Desktop Minigame Arcade</h2>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div class="card-grid">
+        <div class="item-card mg-select-btn" data-game="laserBlitz">
+          <div class="item-icon">🚨</div>
+          <div class="item-title">Laser Blitz</div>
+          <div class="item-desc">Click rapid laser targets on your desktop before time runs out!</div>
+        </div>
+        <div class="item-card mg-select-btn" data-game="treatCatcher">
+          <div class="item-icon">🦴</div>
+          <div class="item-title">Treat Catcher</div>
+          <div class="item-desc">Catch falling bone treats from the top of your window!</div>
+        </div>
+        <div class="item-card mg-select-btn" data-game="glitchDodge">
+          <div class="item-icon">👾</div>
+          <div class="item-title">Glitch Dodge</div>
+          <div class="item-desc">Dodge falling system glitches and collect glowing data cubes!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outfits / Dog Breeds Modal -->
+  <div id="modalSkins" class="modal-overlay">
+    <div class="modal-content interactive-element">
+      <div class="modal-header">
+        <h2 class="modal-title">🎨 Choose Dog Breed</h2>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div class="card-grid">
+        <div class="item-card skin-select-btn" data-skin="dog">
+          <div class="item-icon">🐶</div>
+          <div class="item-title">Cyber Pup</div>
+          <div class="item-desc">Classic cyan-purple neon pup with floppy ears and wagging tail.</div>
+        </div>
+        <div class="item-card skin-select-btn" data-skin="retriever">
+          <div class="item-icon">🐕</div>
+          <div class="item-title">Golden Retriever</div>
+          <div class="item-desc">Warm golden retriever with floppy ears and fluffy tail.</div>
+        </div>
+        <div class="item-card skin-select-btn" data-skin="shiba">
+          <div class="item-icon">🦊</div>
+          <div class="item-title">Shiba Inu</div>
+          <div class="item-desc">Classic orange & white Shiba Inu with pointed ears & curled tail.</div>
+        </div>
+        <div class="item-card skin-select-btn" data-skin="husky">
+          <div class="item-icon">🐺</div>
+          <div class="item-title">Siberian Husky</div>
+          <div class="item-desc">Majestic slate gray & white Husky with ice-blue eyes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievements Modal -->
+  <div id="modalAchievements" class="modal-overlay">
+    <div class="modal-content interactive-element">
+      <div class="modal-header">
+        <h2 class="modal-title">🏆 Unlocked Badges</h2>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div id="achievementsList" class="card-grid"></div>
+    </div>
+  </div>
+
+  <!-- High Scores Modal -->
+  <div id="modalScores" class="modal-overlay">
+    <div class="modal-content interactive-element">
+      <div class="modal-header">
+        <h2 class="modal-title">📊 Local High Scores</h2>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div id="scoresList" class="score-list"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="game/audio.js"></script>
+  <script src="game/storage.js"></script>
+  <script src="game/pet.js"></script>
+  <script src="game/minigames.js"></script>
+  <script src="game/engine.js"></script>
+  <script src="ui/hud.js"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      await window.gameEngine.init();
+      hudController.init();
+    });
+  </script>
+</body>
+</html>

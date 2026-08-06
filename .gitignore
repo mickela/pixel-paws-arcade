@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build & Packaging outputs
+dist/
+build/
+out/
+release/
+*.app
+*.dmg
+*.exe
+*.zip
+
+# Operating System metadata
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# IDE & Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & Logs
+.env
+.env.local
+*.log
+npm-debug.log*
+
+# Save Data
+pixel_paws_save.json
+
+
+# Lock files
+package-lock.json
+yarn.lock

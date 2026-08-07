@@ -261,7 +261,7 @@ class GameEngine {
       this.pet.draw(this.ctx);
     }
 
-    minigameEngine.update(dt, this.pet);
+    minigameEngine.update(dt, this.pet, this.mousePos.x);
     minigameEngine.draw(this.ctx);
 
     particleEngine.update(dt);

@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "description": "Desktop dog companion & arcade game with system integrations",
   "main": "main.js",
+  "author": {
+    "email": "me@mickela.xyz",
+    "name": "Michael Osoba",
+    "url": "https://github.com/mickela"
+  },
   "scripts": {
     "start": "electron .",
     "dev": "electron ."
@@ -16,7 +21,6 @@
     "canvas",
     "phaser"
   ],
-  "author": "PixelPaws Team",
   "license": "MIT",
   "devDependencies": {
     "electron": "^31.2.0"

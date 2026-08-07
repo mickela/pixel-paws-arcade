@@ -52,7 +52,7 @@
 
 1. Clone or navigate to the project directory:
    ```bash
-   cd /Users/mickela/Projects/pixel-paws-arcade
+   git clone https://github.com/mickela/pixel-paws-arcade.git
    ```
 
 2. Install dependencies:
